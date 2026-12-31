@@ -6,6 +6,15 @@
 <meta name="robots" content="noindex">
 <title>CSP</title>
 <link rel="stylesheet" href="./css/app.css">
+<script>
+// GitHub lets a browser keep this page for ten minutes: is there a newer one?
+fetch('./index.html', { cache: 'reload' }).then((r) => r.text()).then((now) => {
+  const [, is] = /js\/(play-[^"]+)/.exec(now) ?? [];
+  if (!is || is === 'play-kxj3k6wv.js' || sessionStorage.getItem('csp.site.is') === is) return;
+  sessionStorage.setItem('csp.site.is', is);
+  location.reload();
+}).catch(() => {});
+</script>
 <script type="module" src="./js/play-kxj3k6wv.js"></script>
 </head>
 <body></body>
