@@ -9577,7 +9577,8 @@ body:has(.at-home) .site-back{display:none}
 .site-page .flight-ui:not(.at-home){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto auto auto;grid-template-areas:'mute top' '. .' 'buttons buttons' 'dock dock' 'missions missions'}
 .site-page .flight-ui:not(.at-home) :is(.nav-control,.hud-stage,.warp-control,.computer-panel,.hud-tools,.goal-title,.goals-done,.step-title,.step-gauge,.chalkboard,.hud-who,.hud-rocket),
 .site-page .flight-ui:not(.at-home) .readout:not([data-test='altitude']),
-.site-page .flight-ui:not(.at-home):not(.flight-on-foot) .flight-buttons>button:not(.button-stage,.button-fairing){display:none!important}
+.site-page .flight-ui:not(.at-home):not(.flight-on-foot) .flight-buttons>button:not(.button-stage,.button-fairing,[data-instrument=throttle]:not([hidden])){display:none!important}
+.site-page .flight-ui:not(.at-home):not(.flight-on-foot) .flight-buttons>[data-instrument=throttle]{grid-column:span 2}
 .site-page .tip-deeds>:is([data-tip=ignite],[data-tip=stage]){display:none}
 .site-wait{position:absolute;inset:0;display:grid;place-items:center;color:#cfd6e4;opacity:.7}
 .site-page .flight-ui:not(.at-home) .hud-top{display:block;justify-self:end;width:auto;padding:5px 12px}
