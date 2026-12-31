@@ -6348,6 +6348,16 @@ body.factory-dragging, body.factory-dragging * {
     --slides-from: 0 -160%;
   }
 }
+@media (max-width: 1023px) {
+  [data-panels='come'] :is( header, #factory-keys > :not([data-slot='middle']), #factory-keys > [data-slot='middle'] > :not(:has(.shed-room)) ) {
+    animation: panel-fades 0.35s ease-out;
+  }
+}
+@keyframes panel-fades {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes panel-slides {
   from {
     translate: var(--slides-from, 0 0);
