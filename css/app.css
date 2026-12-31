@@ -5343,6 +5343,26 @@ button.bench-tag {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+@media (max-width: 900px), (max-height: 500px) {
+  .flight-ui > .thing-label {
+    gap: 4px;
+    padding: 2px 2px 2px 8px;
+    border-radius: 10px;
+  }
+  .flight-ui .thing-label-name {
+    padding-left: 0;
+    font-size: 13px;
+  }
+  .flight-ui .thing-label-act {
+    width: 30px;
+    height: 30px;
+    min-height: 0;
+    border-radius: 8px;
+  }
+  .flight-ui .thing-label-act svg {
+    width: 16px;
+  }
+}
 :has(> .village-curtain:not(.risen)) .place-marks {
   display: none;
 }
@@ -5410,8 +5430,13 @@ button.bench-tag {
 .place-marks.above .place-mark.show.named {
   opacity: 0.9;
 }
+.place-marks .place-mark.show {
+  transition: opacity 0.4s 0.35s;
+}
 .place-marks.runs .place-mark.show:not(.goal) {
-  opacity: 0.25;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
 }
 .place-marks .place-mark.place-mark.show:is(:hover, :focus-visible) {
   opacity: 1;
@@ -7773,20 +7798,33 @@ body:has(.key-sheet:not([hidden])) #crate {
   background: var(--hud-deploy);
   color: var(--hud-on-deploy);
 }
-.flight-ui .flight-buttons .button-emote {
+.flight-ui .flight-buttons .button-emote.button-emote {
   grid-column: auto;
-  background: var(--hud-btn-bg);
+  min-height: 0;
+  padding: 6px;
+  background: none;
+  border-color: transparent;
   color: var(--hud-text);
 }
 .flight-ui .flight-buttons .button-emote:hover {
   background: var(--hud-btn-hover);
 }
 :is(.at-home, .flight-on-foot) .flight-buttons:has(.button-emote) {
-  padding: 8px;
+  grid-template-columns: repeat(4, 40px);
+  gap: 4px;
+  width: max-content;
+  justify-self: end;
+  padding: 4px;
   background: var(--hud-panel-bg);
   border: 1px solid var(--hud-panel-border);
   border-radius: var(--hud-radius);
   backdrop-filter: blur(10px);
+}
+:root:has(.flight-ui) {
+  overscroll-behavior: none;
+}
+:has(> .flight-ui) canvas {
+  touch-action: none;
 }
 .crew-cam-screen {
   position: relative;
@@ -9518,17 +9556,42 @@ body:has(#flight-end) .warp-control {
   }
 }
 
-.site-page{position:fixed;inset:0;overflow:hidden;background:#0b0e14}
+.site-page{position:absolute;inset:0;overflow:hidden;background:#0b0e14}
 .site-scene{position:absolute;inset:0}
-.site-ways,.site-back,.site-shelf{position:absolute;left:8px;top:12px;z-index:5;border-radius:12px;padding:8px 12px}
-.site-ways,body:has(.at-home) .site-back{display:none}
-body:has(.at-home) .site-ways{display:block}
-.site-shelf{top:60px;max-width:calc(100vw - 16px);max-height:70dvh;overflow:auto;padding:10px}
-.site-shelf[hidden]{display:none}
-.site-rockets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;width:min(500px,calc(100vw - 40px))}
-.site-rocket{min-height:44px;padding:6px 10px;border-radius:8px;background:#ffffff14;text-align:left}
-.site-rocket[aria-current],.site-loud{background:var(--hud-action)!important;color:var(--hud-on-action)}
+:root{overscroll-behavior:none}
+.site-scene canvas{touch-action:none}
+.site-scene .shed-room{position:absolute;inset:0;border-radius:0}
+.site-back,.site-out{position:absolute;left:8px;top:12px;z-index:5;border-radius:12px;padding:8px 12px}
+body:has(.at-home) .site-back{display:none}
+.site-shelf{position:absolute;left:8px;right:8px;bottom:8px;z-index:5;border-radius:12px;padding:8px;display:grid;gap:8px}
+.site-rockets{display:flex;gap:6px;overflow-x:auto;overscroll-behavior:contain;padding-bottom:4px}
+.site-rocket{flex:none;min-height:40px;padding:6px 12px;border-radius:8px;background:#ffffff14;white-space:nowrap}
+.site-rocket[data-chosen]{outline:2px solid var(--color-action)}
+.site-loud{background:var(--color-action)!important;color:var(--color-on-accent);font-weight:700}
+.site-start{min-height:44px;border-radius:8px}
 .site-end{position:absolute;left:50%;bottom:34dvh;translate:-50% 0;z-index:6;width:min(520px,calc(100vw - 16px));padding:14px;border-radius:12px}
 .site-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .site-buttons button{min-height:44px;padding:6px 14px;border-radius:8px;background:#ffffff14}
-@media(min-width:901px){.site-end{bottom:32px}.site-ways,.site-back,.site-shelf{left:16px}}
+.site-page .flight-ui{--hud-inset-top:0px}
+@media(max-width:900px),(max-height:500px){
+/* In the air almost nothing: the height, what is due, and the two cameras. */
+.site-page .flight-ui:not(.at-home){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto auto auto;grid-template-areas:'mute top' '. .' 'buttons buttons' 'dock dock' 'missions missions'}
+.site-page .flight-ui:not(.at-home) :is(.nav-control,.hud-stage,.warp-control,.computer-panel,.hud-tools,.goal-title,.goals-done,.step-title,.step-gauge,.chalkboard,.hud-who,.hud-rocket),
+.site-page .flight-ui:not(.at-home) .readout:not([data-test='altitude']),
+.site-page .flight-ui:not(.at-home):not(.flight-on-foot) .flight-buttons>button:not(.button-stage,.button-fairing){display:none!important}
+.site-page .flight-ui:has(.tip-deeds button) .button-stage{display:none!important}
+.site-page .flight-ui:not(.at-home) .hud-top{display:block;justify-self:end;width:auto;padding:5px 12px}
+.site-page .flight-ui:not(.at-home) .missions-panel{display:flex;flex-direction:column;gap:6px;padding:0;background:none;border:0;backdrop-filter:none}
+.site-page .flight-ui:not(.at-home) .flight-pictures{order:9;display:flex;justify-content:center;gap:6px;margin:0}
+.site-page .flight-ui .flight-pictures>*{position:relative!important;inset:auto!important;flex:1;width:auto!important;max-width:320px;margin:0!important}
+.site-page .flight-ui .coach-tip{margin:0;border-radius:10px;background:var(--hud-panel-bg)}
+.site-page .flight-ui .flight-pictures>:not([hidden]){display:block}
+.site-page .flight-ui .flight-pictures>[hidden]{display:none}
+.site-page .flight-ui .goal-steps>li{display:block;padding:0}
+.site-page .flight-ui .goal-steps>li:not(.step-now){display:none}
+.site-page .flight-ui .goal-steps>li::before{display:none}
+.site-page .view-modes,.site-page .view-satellite{display:none}
+.site-back{padding:6px 10px;font-size:13px}
+.site-end{bottom:190px}
+}
+@media(min-width:901px){.site-end{bottom:32px}.site-back,.site-out{left:16px}.site-shelf{left:50%;right:auto;translate:-50% 0;bottom:16px;max-width:calc(100vw - 32px)}.site-rockets{flex-wrap:wrap;max-width:900px}}
