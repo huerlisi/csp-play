@@ -10,12 +10,12 @@
 // GitHub lets a browser keep this page for ten minutes: is there a newer one?
 fetch('./index.html', { cache: 'reload' }).then((r) => r.text()).then((now) => {
   const [, is] = /js\/(play-[^"]+)/.exec(now) ?? [];
-  if (!is || is === 'play-vw29nm7r.js' || sessionStorage.getItem('csp.site.is') === is) return;
+  if (!is || is === 'play-5g42m95d.js' || sessionStorage.getItem('csp.site.is') === is) return;
   sessionStorage.setItem('csp.site.is', is);
   location.reload();
 }).catch(() => {});
 </script>
-<script type="module" src="./js/play-vw29nm7r.js"></script>
+<script type="module" src="./js/play-5g42m95d.js"></script>
 </head>
 <body></body>
 </html>
