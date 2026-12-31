@@ -9578,7 +9578,8 @@ body:has(.at-home) .site-back{display:none}
 .site-page .flight-ui:not(.at-home) :is(.nav-control,.hud-stage,.warp-control,.computer-panel,.hud-tools,.goal-title,.goals-done,.step-title,.step-gauge,.chalkboard,.hud-who,.hud-rocket),
 .site-page .flight-ui:not(.at-home) .readout:not([data-test='altitude']),
 .site-page .flight-ui:not(.at-home):not(.flight-on-foot) .flight-buttons>button:not(.button-stage,.button-fairing){display:none!important}
-.site-page .flight-ui:has(.tip-deeds button) .button-stage{display:none!important}
+.site-page .tip-deeds>:is([data-tip=ignite],[data-tip=stage]){display:none}
+.site-wait{position:absolute;inset:0;display:grid;place-items:center;color:#cfd6e4;opacity:.7}
 .site-page .flight-ui:not(.at-home) .hud-top{display:block;justify-self:end;width:auto;padding:5px 12px}
 .site-page .flight-ui:not(.at-home) .missions-panel{display:flex;flex-direction:column;gap:6px;padding:0;background:none;border:0;backdrop-filter:none}
 .site-page .flight-ui:not(.at-home) .flight-pictures{order:9;display:flex;justify-content:center;gap:6px;margin:0}
