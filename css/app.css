@@ -9600,7 +9600,6 @@ body:has(.at-home) .site-back{display:none}
 .site-page .flight-ui:not(.at-home):not(.flight-on-foot) .flight-buttons>[data-instrument=throttle]{grid-column:span 2}
 .site-page .tip-deeds>:is([data-tip=ignite],[data-tip=stage]){display:none}
 .site-page .flight-ui:has(.flight-buttons.starts) .coach-tip,.site-page .flight-ui .flight-buttons.starts>[data-instrument=throttle]{display:none!important}
-.site-wait{position:absolute;inset:0;display:grid;place-items:center;color:#cfd6e4;opacity:.7}
 .site-page .flight-ui:not(.at-home) .hud-top{display:block;justify-self:end;width:auto;padding:5px 12px}
 .site-page .flight-ui:not(.at-home) .missions-panel{display:flex;flex-direction:column;gap:6px;padding:0;background:none;border:0;backdrop-filter:none}
 .site-page .flight-ui:not(.at-home) .flight-pictures{order:9;display:flex;justify-content:center;gap:6px;margin:0}
