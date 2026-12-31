@@ -7798,6 +7798,25 @@ body:has(.key-sheet:not([hidden])) #crate {
   background: var(--hud-deploy);
   color: var(--hud-on-deploy);
 }
+.flight-ui .flight-buttons.starts {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.flight-ui .flight-buttons.starts > .button-stage {
+  grid-column: 1 / -1;
+}
+.flight-ui .flight-buttons.starts:has(> [data-action='eva']:not([style*='none'])) > .button-stage {
+  grid-column: 1 / 5;
+}
+.flight-ui .flight-buttons.starts > [data-action='eva'] {
+  grid-area: 1 / 5;
+}
+.flight-ui .flight-buttons.starts > [data-action='eva'] > span {
+  display: none;
+}
+.flight-ui .flight-buttons > .button-stage.counts {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
 .flight-ui .flight-buttons .button-emote.button-emote {
   grid-column: auto;
   min-height: 0;
@@ -9580,6 +9599,7 @@ body:has(.at-home) .site-back{display:none}
 .site-page .flight-ui:not(.at-home):not(.flight-on-foot) .flight-buttons>button:not(.button-stage,.button-fairing,[data-instrument=throttle]:not([hidden])){display:none!important}
 .site-page .flight-ui:not(.at-home):not(.flight-on-foot) .flight-buttons>[data-instrument=throttle]{grid-column:span 2}
 .site-page .tip-deeds>:is([data-tip=ignite],[data-tip=stage]){display:none}
+.site-page .flight-ui:has(.flight-buttons.starts) .coach-tip,.site-page .flight-ui .flight-buttons.starts>[data-instrument=throttle]{display:none!important}
 .site-wait{position:absolute;inset:0;display:grid;place-items:center;color:#cfd6e4;opacity:.7}
 .site-page .flight-ui:not(.at-home) .hud-top{display:block;justify-self:end;width:auto;padding:5px 12px}
 .site-page .flight-ui:not(.at-home) .missions-panel{display:flex;flex-direction:column;gap:6px;padding:0;background:none;border:0;backdrop-filter:none}
