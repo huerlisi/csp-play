@@ -317,6 +317,9 @@
   .top-3 {
     top: calc(var(--spacing) * 3);
   }
+  .top-14 {
+    top: calc(var(--spacing) * 14);
+  }
   .top-\[2\.5px\] {
     top: 2.5px;
   }
@@ -3062,6 +3065,11 @@
   .min-\[901px\]\:top-\[22\%\] {
     @media (width >= 901px) {
       top: 22%;
+    }
+  }
+  .min-\[901px\]\:top-auto {
+    @media (width >= 901px) {
+      top: auto;
     }
   }
   .min-\[901px\]\:right-4 {
@@ -8179,6 +8187,11 @@ body:has(.key-sheet:not([hidden])) #crate {
 }
 body:has(#flight-end) .warp-control {
   visibility: hidden;
+}
+@media (max-width: 900px) {
+  body:has(#flight-end) :is(.hud-top, .nav-control, .missions-panel, .hud-stage) {
+    display: none;
+  }
 }
 .sees-replay #flight-end, .flight-replays :is(.missions-panel, .flight-buttons, .warp-control, .hud-stage) {
   display: none;
