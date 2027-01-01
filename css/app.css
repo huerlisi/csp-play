@@ -9620,7 +9620,7 @@ body:has(.at-home) .site-back{display:none}
 .site-page .flight-ui.gets-in .coach-tip,.site-page .flight-ui:has(.flight-buttons.starts) .coach-tip,.site-page .flight-ui .flight-buttons.starts>[data-instrument=throttle]{display:none!important}
 .site-page .flight-ui:is(:not(.at-home),.gets-in) .hud-top{display:block;justify-self:end;width:auto;padding:5px 12px}
 .site-page .flight-ui:is(:not(.at-home),.gets-in) .missions-panel{display:flex;flex-direction:column;gap:6px;padding:0;background:none;border:0;backdrop-filter:none}
-.site-page .flight-ui:is(:not(.at-home),.gets-in) .flight-pictures{order:9;display:flex;justify-content:center;gap:6px;margin:0}
+.site-page .flight-ui:is(:not(.at-home),.gets-in) .flight-pictures:has(>:not([hidden])){order:9;display:flex!important;justify-content:center;gap:6px;margin:0}
 .site-page .flight-ui .flight-pictures>*{position:relative!important;inset:auto!important;flex:1;width:auto!important;max-width:320px;margin:0!important}
 .site-page .flight-ui .coach-tip{margin:0;border-radius:10px;background:var(--hud-panel-bg)}
 .site-page .flight-ui .flight-pictures>:not([hidden]){display:block}
@@ -9630,6 +9630,10 @@ body:has(.at-home) .site-back{display:none}
 .site-page .flight-ui .goal-steps>li::before{display:none}
 .site-page .view-modes,.site-page .view-satellite{display:none}
 .site-back{padding:6px 10px;font-size:13px}
-.site-end{bottom:190px}
+/* At the top and low: below it a bean may just be getting out of a wreck. */
+.site-end{top:56px;bottom:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:8px 10px;font-size:13px}
+.site-end>p{margin:0}
+.site-end .site-buttons{flex:1 0 100%;flex-wrap:nowrap;gap:6px;margin-top:6px}
+.site-end .site-buttons button{flex:1 1 auto;min-height:40px;padding:4px 8px;font-size:13px;white-space:nowrap}
 }
 @media(min-width:901px){.site-end{bottom:32px}.site-back,.site-out{left:16px}}
