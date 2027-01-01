@@ -8189,7 +8189,7 @@ body:has(#flight-end) .warp-control {
   visibility: hidden;
 }
 @media (max-width: 900px) {
-  body:has(#flight-end) :is(.hud-top, .nav-control, .missions-panel, .hud-stage) {
+  body:has(#flight-end) :is(.hud-top, .nav-control, .hud-stage), body:has(#flight-end) .missions-panel:not(.site-page *) {
     display: none;
   }
 }
